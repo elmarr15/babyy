@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+
+    <link rel="stylesheet" href="Pane.css">
+</head>
+<body>
+    <audio id="bgMusic" loop>
+    <source src="music/perfect.mp3" type="audio/mpeg">
+</audio> 
+
+
+    <!-- Hamburger -->
+    <button id="menuBtn" class="menu-btn">&#9776;</button>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Side Menu -->
+    <div id="sideMenu" class="side-menu">
+
+        <div class="menu-header">
+            ❤️ Menu
+            <span id="closeMenu">&times;</span>
+        </div>
+
+        <a href="Letter for Kai.html">💌 Letter</a>
+        <a href="MemoriesWithKai.html">📸 Images</a>
+        <a href="VideoWithKai.html">🎥 Videos</a>
+        <a href="Settings.html">⚙ Settings</a>
+
+        <hr>
+
+        <a href="#" id="logoutBtn" class="logout">🚪 Logout</a>
+
+    </div>
+
+    <!-- Settings -->
+    <div class="settings-box">
+
+        <h1>SETTINGS</h1>
+
+        <div class="setting-item">
+            <span>Dark Mode</span>
+
+            <label class="switch">
+                <input type="checkbox" id="darkMode">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <span>Music OFF/ON</span>
+
+            <label class="switch">
+                <input type="checkbox" id="music">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="contact-message">
+            <p>Other concern please</p>
+            <p>contact your boyfriend.</p>
+        </div>
+
+    </div>
+
+    <script>
+// ==========================
+// Authentication
+// ==========================
+
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.replace("index.html");
+}
+
+// Prevent accessing cached pages using the Back button
+history.pushState(null, null, location.href);
+
+window.addEventListener("pageshow", function (event) {
+
+    const nav = performance.getEntriesByType("navigation")[0];
+
+    if (event.persisted ||(nav && nav.type === "back_forward")) {
+        if (sessionStorage.getItem("authenticated") !== "true") {
+            window.location.replace("index.html");
+        }
+    }
+
+});
+
+// ==========================
+// Background Music
+// ==========================
+
+const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("music");
+
+// Create default setting
+if (localStorage.getItem("musicEnabled") === null) {
+    localStorage.setItem("musicEnabled", "true");
+}
+
+// Load saved setting
+musicToggle.checked = localStorage.getItem("musicEnabled") === "true";
+
+// Update music
+function updateMusic() {
+
+    if (localStorage.getItem("musicEnabled") === "true") {
+
+        music.play().catch(() => {});
+
+    } else {
+
+        music.pause();
+        music.currentTime = 0;
+
+    }
+
+}
+
+// Apply saved setting on load
+window.addEventListener("load", updateMusic);
+
+// Toggle music
+musicToggle.addEventListener("change", function () {
+
+    localStorage.setItem(
+        "musicEnabled",
+        this.checked ? "true" : "false"
+    );
+
+    updateMusic();
+
+});
+
+// Sync music if another page changes the setting
+window.addEventListener("storage", function (e) {
+
+    if (e.key === "musicEnabled") {
+
+        musicToggle.checked = e.newValue === "true";
+        updateMusic();
+
+    }
+
+});
+
+// ==========================
+// Hamburger Menu
+// ==========================
+
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+const closeMenu = document.getElementById("closeMenu");
+
+function openMenu() {
+
+    sideMenu.classList.add("open");
+    overlay.classList.add("show");
+
+}
+
+function closeSideMenu() {
+
+    sideMenu.classList.remove("open");
+    overlay.classList.remove("show");
+
+}
+
+menuBtn.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", closeSideMenu);
+overlay.addEventListener("click", closeSideMenu);
+
+// ==========================
+// Menu Navigation
+// ==========================
+
+document.querySelectorAll(".side-menu a").forEach(link => {
+
+    if (link.id !== "logoutBtn") {
+
+        link.addEventListener("click", function (e) {
+
+            e.preventDefault();
+            window.location.replace(this.href);
+
+        });
+
+    }
+
+});
+
+// ==========================
+// Logout
+// ==========================
+
+document.getElementById("logoutBtn").addEventListener("click", function (e) {
+
+    e.preventDefault();
+
+    music.pause();
+    music.currentTime = 0;
+
+    sessionStorage.clear();
+
+    history.replaceState(null, "", "index.html");
+
+    window.location.replace("index.html");
+
+});
+
+// ==========================
+// Dark Mode
+// ==========================
+
+const darkMode = document.getElementById("darkMode");
+
+// Create default setting
+if (localStorage.getItem("darkMode") === null) {
+    localStorage.setItem("darkMode", "false");
+}
+
+// Load saved setting
+darkMode.checked = localStorage.getItem("darkMode") === "true";
+
+// Apply dark mode
+function updateDarkMode() {
+
+    if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+    }
+
+}
+
+updateDarkMode();
+
+darkMode.addEventListener("change", function () {
+
+    localStorage.setItem(
+        "darkMode",
+        this.checked ? "true" : "false"
+    );
+
+    updateDarkMode();
+
+});
+
+// Sync dark mode between pages/tabs
+window.addEventListener("storage", function (e) {
+
+    if (e.key === "darkMode") {
+
+        darkMode.checked = e.newValue === "true";
+        updateDarkMode();
+
+    }
+
+});
+
+// ==========================
+// Settings Notice
+// ==========================
+
+if (!sessionStorage.getItem("settingsNotice")) {
+
+    window.addEventListener("load", () => {
+
+        alert(
+`⚙️ Settings Notice
+
+     This Settings page is currently under development.
+
+Some features may not be fully functional or have a bug yet.
+
+            Thank you for your patience ❤️`
+        );
+
+        sessionStorage.setItem("settingsNotice", "true");
+
+    });
+
+}
+</script>
+
+</body>
+</html>

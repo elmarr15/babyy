@@ -1,0 +1,3 @@
+*All images must be change the file name to p(number of the latest number) no parenthesis and make sure the extension of the image is in PNG.
+
+*Change the declared value of the variable totalPhotos for the for each loop to the latest number of the pictures.

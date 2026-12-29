@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moments with you ❤️</title>
+
+    <style>
+        /*  GLOBAL RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd6e7, #fff5fa);
+            overflow-x: hidden;
+        }
+
+        /* HAMBURGER MENU & SIDE DRAWER */
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: #d63384;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            z-index: 1200;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05);
+            background: #c21870;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 998;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 260px;
+            height: 100%;
+            background: white;
+            box-shadow: 8px 0 25px rgba(0, 0, 0, 0.2);
+            transition: left 0.35s ease;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            background: #d63384;
+            color: white;
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #closeMenu {
+            cursor: pointer;
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .side-menu a {
+            text-decoration: none;
+            color: #444;
+            padding: 16px 20px;
+            font-size: 18px;
+            transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .side-menu a:hover {
+            background: #ffe8f1;
+            color: #d63384;
+            padding-left: 26px;
+        }
+
+        .side-menu hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 10px 0;
+        }
+
+        .logout {
+            color: #e53935 !important;
+        }
+
+        .logout:hover {
+            background: #ffebee !important;
+        }
+
+        /* CONTAINER & RESPONSIVE GALLERY */
+        .container {
+            width: min(92%, 1200px);
+            margin: 90px auto 40px;
+            padding: 0 5px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 30px;
+            font-size: clamp(24px, 4.5vw, 40px);
+        }
+
+        /* Dynamic Grid Layout */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Dynamic Aspect-Ratio Frame */
+        .card {
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+        }
+
+        .card video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Responsive Download Button */
+        .download {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #d63384;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .download:hover {
+            background: #ff4f9a;
+            transform: translateY(-2px);
+        }
+
+        /* BREAKPOINTS & MOBILE ADJUSTMENTS */
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 80px;
+                width: 94%;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .menu-btn {
+                top: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .side-menu {
+                width: 240px;
+            }
+
+            .download {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;">
+
+<!-- Hamburger Menu Button -->
+<button id="menuBtn" class="menu-btn" aria-label="Open Navigation Menu">&#9776;</button>
+
+<!-- Navigation Overlay & Drawer -->
+<div id="overlay" class="overlay"></div>
+
+<div id="sideMenu" class="side-menu">
+    <div class="menu-header">
+        <span>❤️ Menu</span>
+        <span id="closeMenu">&times;</span>
+    </div>
+
+    <a href="Letter for Kai.html">💌 Letter</a>
+    <a href="MemoriesWithKai.html">📸 Images</a>
+    <a href="VideoWithKai.html">🎥 Videos</a>
+
+    <hr>
+
+    <a href="#" id="logoutBtn" class="logout">🚪 Logout</a>
+</div>
+
+<!-- Main Content Container -->
+<div class="container">
+    <h1>❤️ Moments with you ❤️</h1>
+    <div class="gallery video-gallery" id="videoGallery"></div>
+</div>
+
+<script>
+// Authentication Check
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.replace("index.html");
+}
+
+// Background Music setup (if active)
+const music = document.getElementById("bgMusic");
+if (music) {
+    const playMusic = () => {
+        music.play().catch(() => {});
+        ["click", "touchstart", "keydown"].forEach(event => {
+            document.removeEventListener(event, playMusic);
+        });
+    };
+    window.addEventListener("load", playMusic);
+    ["click", "touchstart", "keydown"].forEach(event => {
+        document.addEventListener(event, playMusic);
+    });
+}
+
+// Video Gallery Initialization
+const videoGallery = document.getElementById("videoGallery");
+const totalVideos = 5;
+
+// Download Handler
+const downloadVideo = async (src, filename) => {
+    try {
+        const response = await fetch(src);
+        if (!response.ok) throw new Error("Unable to fetch video.");
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    } catch (error) {
+        console.error("Download failed:", error);
+        alert("Unable to download the video.");
+    }
+};
+
+// Render Video Grid Items
+Array.from({ length: totalVideos }, (_, index) => {
+    const number = index + 1;
+    const videoPath = `VideosWithKai/v${number}.mp4`;
+
+    const item = document.createElement("div");
+    item.className = "gallery-item video-item";
+
+    item.innerHTML = `
+        <div class="card video-card">
+            <video controls preload="metadata" playsinline>
+                <source src="${videoPath}" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+        <button class="download">Download Video</button>
+    `;
+
+    const videoEl = item.querySelector("video");
+    const cardEl = item.querySelector(".card");
+
+    // Dynamically set frame aspect-ratio based on video dimensions
+    videoEl.addEventListener("loadedmetadata", () => {
+        if (videoEl.videoWidth && videoEl.videoHeight) {
+            cardEl.style.aspectRatio = `${videoEl.videoWidth} / ${videoEl.videoHeight}`;
+        }
+    });
+
+    item.querySelector(".download").addEventListener("click", () => {
+        downloadVideo(videoPath, `v${number}.mp4`);
+    });
+
+    videoGallery.appendChild(item);
+});
+
+// Menu Toggle Handlers
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+const closeMenu = document.getElementById("closeMenu");
+
+const openMenu = () => {
+    sideMenu.classList.add("open");
+    overlay.classList.add("show");
+};
+
+const closeSideMenu = () => {
+    sideMenu.classList.remove("open");
+    overlay.classList.remove("show");
+};
+
+menuBtn.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", closeSideMenu);
+overlay.addEventListener("click", closeSideMenu);
+
+// Logout Handler
+document.getElementById("logoutBtn").addEventListener("click", (e) => {
+    e.preventDefault();
+    sessionStorage.removeItem("authenticated");
+    history.pushState(null, "", "index.html");
+    window.location.replace("index.html");
+});
+</script>
+
+</body>
+</html>

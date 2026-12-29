@@ -1,0 +1,3 @@
+When adding video change the name of the video to v(latest number of the video) no parenthesis and make sure the extension of the video is in mp4.
+
+Change the declared value of the variable totalVideos the for each loop to the latest number of the videos.

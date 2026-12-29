@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="Pane.css">
+<title>Memories with you ❤️</title>
+</head>
+
+<body oncontextmenu="return false;">
+
+<!-- Hamburger Menu -->
+<button id="menuBtn" class="menu-btn">&#9776;</button>
+
+<div id="overlay" class="overlay"></div>
+
+<div id="sideMenu" class="side-menu">
+    <div class="menu-header">
+        ❤️ Menu
+        <span id="closeMenu">&times;</span>
+    </div>
+
+    <a href="Letter for Kai.html">💌 Letter</a>
+    <a href="MemoriesWithKai.html">📸 Images</a>
+    <a href="VideoWithKai.html">🎥 Videos</a>
+
+    <hr>
+
+    <a href="#" id="logoutBtn" class="logout">🚪 Logout</a>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music/perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>❤️ Our Memories ❤️</h1>
+    <div class="gallery" id="gallery"></div>
+</div>
+
+<script>
+// Authentication Check
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.replace("index.html");
+}
+
+// Background Music Playback
+const music = document.getElementById("bgMusic");
+
+const playMusic = () => {
+    music.play().catch(() => {});
+    ["click", "touchstart", "keydown"].forEach(event =>
+        document.removeEventListener(event, playMusic)
+    );
+};
+
+window.addEventListener("load", playMusic);
+["click", "touchstart", "keydown"].forEach(event =>
+    document.addEventListener(event, playMusic)
+);
+
+// Dynamic Gallery (31 Photos)
+const gallery = document.getElementById("gallery");
+const totalPhotos = 13;
+
+const downloadImage = async (src, filename) => {
+    try {
+        const blob = await fetch(src).then(res => res.blob());
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    } catch {
+        alert("Unable to download the image.");
+    }
+};
+
+Array.from({ length: totalPhotos }, (_, index) => {
+    const number = index + 1;
+    const item = document.createElement("div");
+    item.className = "gallery-item";
+
+    item.innerHTML = `
+        <div class="card">
+            <img
+                src="ImagesWithKai/p${number}.png"
+                alt="Photo ${number}"
+                loading="lazy">
+        </div>
+        <button class="download">
+            Download Image
+        </button>
+    `;
+
+    item.querySelector(".download").addEventListener("click", () => {
+        downloadImage(
+            `ImagesWithKai/p${number}.png`,
+            `p${number}.png`
+        );
+    });
+
+    gallery.appendChild(item);
+});
+
+// Sidebar Menu Logic
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+const closeMenu = document.getElementById("closeMenu");
+
+function openMenu() {
+    sideMenu.classList.add("open");
+    overlay.classList.add("show");
+}
+
+function closeSideMenu() {
+    sideMenu.classList.remove("open");
+    overlay.classList.remove("show");
+}
+
+menuBtn.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", closeSideMenu);
+overlay.addEventListener("click", closeSideMenu);
+
+document.getElementById("logoutBtn").addEventListener("click", function (e) {
+    e.preventDefault();
+    sessionStorage.removeItem("authenticated");
+    history.pushState(null, "", "index.html");
+    window.location.replace("index.html");
+});
+</script>
+
+</body>
+</html>

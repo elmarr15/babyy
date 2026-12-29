@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="Pane.css">
+
+<title>Letter for Stefany ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#fff5fa);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:absolute;
+    color:#ff4f8b;
+    pointer-events:none;
+    opacity:.8;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* Letter */
+
+.letter{
+    width:650px;
+    max-width:90%;
+    max-height:85vh;
+    overflow-y:auto;
+
+    background:#fffdf9;
+    border:2px solid #f6bfd2;
+    border-radius:15px;
+
+    padding:60px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+    animation:showLetter 1s ease;
+    z-index:10;
+}
+
+@keyframes showLetter{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    text-align:center;
+    color:#d63384;
+    margin-bottom:40px;
+    font-size:42px;
+}
+
+p{
+    width:100%;
+    max-width:500px;
+    margin:25px auto;
+    font-size:21px;
+    line-height:2;
+    color:#444;
+    text-align:justify;
+    word-break:break-word;
+}
+
+.signature{
+    margin-top:50px;
+    text-align:right;
+    color:#d63384;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.letter::-webkit-scrollbar{
+    width:8px;
+}
+
+.letter::-webkit-scrollbar-thumb{
+    background:#ff8fb3;
+    border-radius:10px;
+}
+
+.letter::-webkit-scrollbar-track{
+    background:#ffe8f0;
+}
+
+</style>
+
+</head>
+<body oncontextmenu="return false;">
+
+<!-- Hamburger Button -->
+<button id="menuBtn" class="menu-btn">&#9776;</button>
+
+<!-- Overlay -->
+<div id="overlay" class="overlay"></div>
+
+<!-- Side Menu -->
+<div id="sideMenu" class="side-menu">
+
+    <div class="menu-header">
+        ❤️ Menu
+        <span id="closeMenu">&times;</span>
+    </div>
+
+    <a href="Letter for Kai.html">💌 Letter</a>
+    <a href="MemoriesWithKai.html">📸 Images</a>
+    <a href="VideoWithKai.html">🎥 Videos</a>
+
+    <hr>
+
+    <a href="#" id="logoutBtn" class="logout">🚪 Logout</a>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="music/perfect.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Letter -->
+<div class="letter">
+
+    <h1>❤️ Dear Kai ❤️</h1>
+
+    <p id="letterText"></p>
+
+    <div class="signature">
+        With Love,<br>
+        ❤️ Elmarr
+    </div>
+
+</div>
+
+<script>
+// Authentication
+
+if (sessionStorage.getItem("authenticated") !== "true") {
+    window.location.replace("index.html");
+}
+
+// Background Music
+
+const music = document.getElementById("bgMusic");
+
+const playMusic = () => {
+    music.play()
+        .then(() => {
+            ["click", "touchstart", "keydown"].forEach(event =>
+                document.removeEventListener(event, playMusic)
+            );
+        })
+        .catch(() => {});
+};
+
+window.addEventListener("load", playMusic);
+
+["click", "touchstart", "keydown"].forEach(event =>
+    document.addEventListener(event, playMusic)
+);
+
+// Love Letters
+
+const letters = [
+
+`Hi Love ❤️,
+
+When I first met you, I never imagined that you would become someone so important to me. At first, I thought we would simply spend time playing, joking around, and being friends, but somewhere along the way, everything changed. The little conversations, the laughter, the late-night talks, and all the simple moments we shared slowly became some of the most precious memories in my life. I never expected that a simple friendship would lead me to someone I would eventually love this deeply.
+
+I want you to know how grateful I am to have you in my life. You make ordinary days feel special just by being there, and even the smallest moments with you mean more to me than you probably realize. We may have our misunderstandings and difficult days, but I still choose you, and I will always treasure the happiness, comfort, and love that we share. Thank you for every smile, every conversation, every memory, and for giving me a reason to believe that something that starts so simply can become something so beautiful.
+
+I don't know what the future will bring, but I know that I want to continue making memories with you. I want to laugh with you, grow with you, support you, and stay beside you through both the good days and the difficult ones. If I could go back to the beginning, I would still choose to meet you, accept that friend request, and take every step that led me to you. <strong>I love you, and I hope you always remember that you are one of the most beautiful parts of my life.</strong>`
+
+];
+
+document.getElementById("letterText").innerHTML =
+    letters[Math.floor(Math.random() * letters.length)]
+        .trim()
+        .replace(/\n\n+/g, "<br><br>")
+        .replace(/\n/g, "<br>");
+
+// Floating Hearts
+
+for (let i = 0; i < 35; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(heart);
+
+}
+
+// Hamburger Menu
+
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+const closeMenu = document.getElementById("closeMenu");
+
+function openMenu() {
+    sideMenu.classList.add("open");
+    overlay.classList.add("show");
+}
+
+function closeSideMenu() {
+    sideMenu.classList.remove("open");
+    overlay.classList.remove("show");
+}
+
+menuBtn.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", closeSideMenu);
+overlay.addEventListener("click", closeSideMenu);
+
+// Direct Logout
+
+document.getElementById("logoutBtn").addEventListener("click", function (e) {
+
+    e.preventDefault();
+
+    // Remove authentication session
+    sessionStorage.removeItem("authenticated");
+
+    // Redirect to login page
+    window.location.replace("index.html");
+
+});
+</script>
+
+</body>
+</html>
