@@ -200,15 +200,26 @@ When I first met you, I never imagined that you would become someone so importan
 
 I want you to know how grateful I am to have you in my life. You make ordinary days feel special just by being there, and even the smallest moments with you mean more to me than you probably realize. We may have our misunderstandings and difficult days, but I still choose you, and I will always treasure the happiness, comfort, and love that we share. Thank you for every smile, every conversation, every memory, and for giving me a reason to believe that something that starts so simply can become something so beautiful.
 
-I don't know what the future will bring, but I know that I want to continue making memories with you. I want to laugh with you, grow with you, support you, and stay beside you through both the good days and the difficult ones. If I could go back to the beginning, I would still choose to meet you, accept that friend request, and take every step that led me to you. <strong>I love you, and I hope you always remember that you are one of the most beautiful parts of my life.</strong>`
+I don't know what the future will bring, but I know that I want to continue making memories with you. I want to laugh with you, grow with you, support you, and stay beside you through both the good days and the difficult ones. If I could go back to the beginning, I would still choose to meet you, accept that friend request, and take every step that led me to you. <strong>I love you, and I hope you always remember that you are one of the most beautiful parts of my life.</strong>`,
+
+`Hi, my love. ❤️
+
+Thank you for everything you've done for me, even in such a short amount of time. You gave me something that others couldn't—not just happiness, but a kind of love and unforgettable memories that I will always cherish. It's amazing how just three days with you could mean so much to me.
+
+You made those three days feel special, and I'll forever be grateful for every moment, every smile, and every little thing you made me feel. Sometimes, it doesn't take years to create something meaningful; sometimes, all it takes is the right person and a few beautiful days.
+
+Thank you for making those three days unforgettable, my love. ❤️`
 
 ];
 
-document.getElementById("letterText").innerHTML =
-    letters[Math.floor(Math.random() * letters.length)]
-        .trim()
-        .replace(/\n\n+/g, "<br><br>")
-        .replace(/\n/g, "<br>");
+if (letters.length > 0) {
+    const randomIndex = Math.floor(Math.random() * letters.length);
+    document.getElementById("letterText").innerHTML =
+        letters[randomIndex]
+            .trim()
+            .replace(/\n\n+/g, "<br><br>")
+            .replace(/\n/g, "<br>");
+}
 
 // Floating Hearts
 
