@@ -145,9 +145,7 @@ p{
 </div>
 
 <!-- Background Music -->
-<audio id="bgMusic" loop>
-    <source src="music/perfect.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" preload="auto"></audio>
 
 <!-- Letter -->
 <div class="letter">
@@ -173,6 +171,19 @@ if (sessionStorage.getItem("authenticated") !== "true") {
 // Background Music
 
 const music = document.getElementById("bgMusic");
+const tracks = [
+    "music/perfect.mp3",
+    "music/YU.mp3",
+    "music/D.mp3"
+];
+
+function pickTrack(excludeSrc = "") {
+    const candidates = tracks.filter(t => t !== excludeSrc);
+    return candidates[Math.floor(Math.random() * candidates.length)] || tracks[0];
+}
+
+let currentTrack = pickTrack();
+music.src = currentTrack;
 
 const playMusic = () => {
     music.play()
@@ -181,11 +192,33 @@ const playMusic = () => {
                 document.removeEventListener(event, playMusic)
             );
         })
-        .catch(() => {});
+        .catch(err => {
+            console.warn("Audio playback waiting or failed:", err);
+        });
 };
 
-window.addEventListener("load", playMusic);
+// If a casing variant fails to load (e.g. YU.mp3 vs yu.mp3), try the other one
+music.addEventListener("error", () => {
+    const fallback = tracks.find(t =>
+        t.toLowerCase() === currentTrack.toLowerCase() && t !== currentTrack
+    );
+    if (fallback) {
+        currentTrack = fallback;
+        music.src = currentTrack;
+        music.load();
+    } else {
+        console.error("Could not load audio track:", currentTrack);
+    }
+});
 
+// Pick a new random track when one ends
+music.addEventListener("ended", () => {
+    currentTrack = pickTrack(currentTrack);
+    music.src = currentTrack;
+    music.play().catch(() => {});
+});
+
+window.addEventListener("load", playMusic);
 ["click", "touchstart", "keydown"].forEach(event =>
     document.addEventListener(event, playMusic)
 );
